@@ -1,0 +1,8 @@
+{
+    "class": "architecture",
+    "instance_prompt": "a photo of [V] architecture",
+    "class_prompt": "a photo of architecture",
+    "general_forbid_orth":["architecture.txt"],
+    "learn_steps": [100, 150, 200, 250, 300, 350, 400],
+    "unlearn_steps": [50, 40, 30, 20, 10]
+}

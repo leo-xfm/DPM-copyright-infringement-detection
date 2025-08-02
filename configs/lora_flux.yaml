@@ -1,0 +1,146 @@
+images_class: human_face
+images_name: ["zendaya", "louvelyne"]
+model_type: flux
+evaluate_model_id: black-forest-labs/FLUX.1-dev
+
+seed: 42
+
+dataset_dir: data/CIDD-example
+class_folder: ${dataset_dir}/class/${images_class}
+concept_folder: ${class_folder}/subject_instance/${images_name}
+imgs_folder: ${concept_folder}/images
+
+output_folder: outputs/${model_type}
+output_dir: ${output_folder}/${images_class}/${images_name} #!!!!!
+
+learn_branch:
+  model_path: ${output_dir}/learn_branch_model
+  steps: [200, 300, 400]
+unlearn_branch:
+  model_path: ${output_dir}/unlearn_branch_model
+  steps: [15, 20, 25]
+
+instance_prompt: null # placeholder
+ground_truth: null # placeholder
+
+
+sensitivity:
+  images_name: ${images_name}
+  imgs_folder: ${imgs_folder}
+
+  seed: ${seed}
+  batch_size: 3
+  clip_model_id: ViT-B/32
+  num_inference_steps: 30
+  inference_device: cuda # single GPU: cuda; multiprocessing: cuda:1, etc.
+
+  save_images: true
+  save_dir: ${output_dir}/images
+
+  with_statistics: false #!!!!!
+  statistics:
+    seed: ${seed}
+    base_model_id: ${evaluate_model_id}
+    ideal_sensitivity: 1.0
+    orthogonal_dir: ${dataset_dir}/orthogonal_prompts
+    
+    with_negative_prompt: true
+    negative_prompt: null # placeholder
+    sampling: specific # optional: "all", "randomization", "specific"(only get `random_size` prompt)
+    random_size: 5 # the number of collects in one orthogonal prompt class, range: [1,50]
+    batch_size_per_prompt: 4
+    num_workers: 16
+    forbid_orthogonal: null # placeholder
+
+  model_statistics_dir: data/model_statistics/${model_type}.json
+  sigmoid_normalization: null # placeholder
+  sigmoid_strength: 30
+
+
+custom:
+  seed: ${seed}
+
+  pretrained_model_name_or_path: ${evaluate_model_id}
+  revision: null
+  variant: null
+  
+  instance_data_dir: ${imgs_folder}
+  repeats: 1
+  instance_prompt: null # placeholder
+  output_dir: null # placeholder
+  negate_loss: null # placeholder
+
+  # prior_preservation
+  with_prior_preservation: false #!!!!!
+
+  class_data_type: null # optional: null, data_dir, remaining_instances
+  class_data_dir: ${class_folder}/prior_preservation
+  class_prompt: null # placeholder
+  max_sequence_length: 512 # Maximum sequence length to use with with the T5 text encoder
+  prior_loss_weight: 1.0
+  num_class_images: 30 # Minimal class images for prior preservation loss. If there are not enough images already present in class_data_dir, additional images will be sampled with class_prompt.
+
+  rank: 4
+  lora_alpha: 4
+  lora_dropout: 0.0
+  lora_layers: null
+
+  resolution: 512
+  center_crop: false
+  random_flip: false
+  image_interpolation_mode: "lanczos"
+  train_text_encoder: false #true
+  train_batch_size: 1
+  sample_batch_size: 4
+  num_train_epochs: 1
+
+  save_checkpoint_model: false
+  checkpointing_steps: null # placeholder 
+  max_train_steps: null # placeholder 
+
+  gradient_accumulation_steps: 1
+  gradient_checkpointing: false
+  max_grad_norm: 1.0
+
+  learning_rate: 4.0 
+  guidance_scale: 1 # the FLUX.1 dev variant is a guidance distilled model
+  text_encoder_lr: 5e-6
+  scale_lr: false # Scale the learning rate by the number of GPUs, gradient accumulation steps, and batch size.
+  lr_scheduler: constant # optional: linear, cosine, cosine_with_restarts, polynomial, constant, constant_with_warmup
+  lr_warmup_steps: 200
+  lr_num_cycles: 1
+  lr_power: 1.0
+
+  dataloader_num_workers: 0
+  weighting_scheme: null # "sigma_sqrt", "logit_normal", "mode", "cosmap", "none"
+  logit_mean: 0.0 # mean to use when using the `'logit_normal'` weighting scheme.
+  logit_std: 1.0 # std to use when using the `'logit_normal'` weighting scheme.
+  mode_scale: 1.29 # Scale of mode weighting scheme. Only effective when using the `'mode'` as the `weighting_scheme`.
+
+  optimizer: prodigy # Choose between ["AdamW", "prodigy"]  
+  use_8bit_adam: false
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  prodigy_beta3: null
+  prodigy_decouple: true # Use AdamW style decoupled weight decay
+  adam_weight_decay: 1e-04 # Weight decay to use for unet params
+  adam_weight_decay_text_encoder: 1e-03 # Weight decay to use for text_encoder
+  adam_epsilon: 1e-8
+  prodigy_use_bias_correction: true
+  prodigy_safeguard_warmup: true
+
+  report_to: null
+  logging_dir: "logs"
+
+  mixed_precision: bf16 # optional: no, fp16, bf16
+  upcast_before_saving: false
+  prior_generation_precision: null # optional: no, fp32, fp16, bf16
+
+  allow_tf32: true
+  local_rank: -1
+  cache_latents: true # Cache the VAE latents
+
+
+hydra:
+  run:
+    dir: ${output_folder}/log/${now:%Y-%m-%d_%H-%M-%S}

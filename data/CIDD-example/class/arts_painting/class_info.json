@@ -1,0 +1,9 @@
+{
+    "class": "arts_painting",
+    "instance_prompt": "a photo of [V] painting",
+    "negative_prompt": "a photo of [V] painting",
+    "class_prompt": "a photo of a painting",
+    "general_forbid_orth":["illstration_style.txt"],
+    "learn_steps": [100, 150, 200, 250, 300, 350, 400],
+    "unlearn_steps": [50, 40, 30, 20, 10]
+}

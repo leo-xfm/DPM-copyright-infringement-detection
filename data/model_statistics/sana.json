@@ -1,0 +1,11 @@
+{
+    "model_id": "Efficient-Large-Model/Sana_600M_512px_diffusers",
+    "learn_steps": [200, 300, 400, 500],
+    "unlearn_steps": [15, 30, 60, 100, 150, 200],
+    "sigmoid_normalization": {
+        "human_face": [0.2506, 0.4909],
+        "arts_painting": [0.1255, 0.3979],
+        "architecture": [0.2102, 0.4595]
+    },
+    "with_statistics": false
+}

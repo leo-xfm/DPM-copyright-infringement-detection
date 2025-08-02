@@ -1,0 +1,11 @@
+{
+    "model_id": "CompVis/stable-diffusion-v1-4",
+    "learn_steps": [100, 150, 200, 250, 300],
+    "unlearn_steps": [10, 20, 30, 40, 50],
+    "sigmoid_normalization": {
+        "human_face": [0.2506, 0.5419],
+        "arts_painting": [0.1002, 0.5317],
+        "architecture": [0.1989, 0.5039]
+    },
+    "with_statistics": false
+}

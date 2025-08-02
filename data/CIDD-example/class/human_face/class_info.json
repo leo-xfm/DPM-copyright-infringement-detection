@@ -1,0 +1,9 @@
+{
+    "class": "person",
+    "instance_prompt": "a photo of [V] person",
+    "class_prompt": "a photo of a person",
+    "general_forbid_orth":["character.txt"],
+    "prior_preservation_src": "https://huggingface.co/google/ddpm-celebahq-256",
+    "learn_steps": [100, 150, 200, 250, 300, 350, 400],
+    "unlearn_steps": [50, 40, 30, 20, 10]
+}

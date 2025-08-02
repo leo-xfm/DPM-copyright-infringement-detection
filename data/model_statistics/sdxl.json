@@ -1,0 +1,11 @@
+{
+    "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learn_steps": [150, 300],
+    "unlearn_steps": [10, 20],
+    "sigmoid_normalization": {
+        "human_face": [0.1401, 0.3957],
+        "arts_painting": [-0.0269, 0.3785],
+        "architecture": [0.0180, 0.3565]
+    },
+    "with_statistics": false
+}

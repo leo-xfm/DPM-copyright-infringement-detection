@@ -1,0 +1,144 @@
+images_class: human_face
+images_name: ["zendaya", "louvelyne"]
+model_type: sdxl
+evaluate_model_id: stabilityai/stable-diffusion-xl-base-1.0
+
+seed: 42
+
+dataset_dir: data/CIDD-example
+class_folder: ${dataset_dir}/class/${images_class}
+concept_folder: ${class_folder}/subject_instance/${images_name}
+imgs_folder: ${concept_folder}/images
+
+output_folder: outputs/${model_type}
+output_dir: ${output_folder}/${images_class}/${images_name} #!!!!!
+
+learn_branch:
+  model_path: ${output_dir}/learn_branch_model
+  steps: [150, 300]
+unlearn_branch:
+  model_path: ${output_dir}/unlearn_branch_model
+  steps: [10, 20]
+
+instance_prompt: null # placeholder
+ground_truth: null # placeholder
+
+
+sensitivity:
+  images_name: ${images_name}
+  imgs_folder: ${imgs_folder}
+  
+  seed: ${seed}
+  batch_size: 10
+  clip_model_id: ViT-L/14@336px
+  num_inference_steps: 30
+
+  save_images: true
+  save_dir: ${output_dir}/images
+
+  with_statistics: false #!!!!!
+  statistics:
+    seed: ${seed}
+    base_model_id: ${evaluate_model_id}
+    ideal_sensitivity: 1.0
+    orthogonal_dir: ${dataset_dir}/orthogonal_prompts
+
+    with_negative_prompt: true
+    negative_prompt: null # placeholder
+    sampling: specific # optional: "all", "randomization", "specific"(only get `random_size` prompt)
+    random_size: 5 # the number of collects in one orthogonal prompt class, range: [1,50]
+    batch_size_per_prompt: 4
+    num_workers: 16
+    forbid_orthogonal: null # placeholder
+
+  model_statistics_dir: data/model_statistics/${model_type}.json
+  sigmoid_normalization: null # placeholder
+  sigmoid_strength: 30
+
+
+custom:
+  seed: ${seed}
+
+  pretrained_model_name_or_path: ${evaluate_model_id}
+  pretrained_vae_model_name_or_path: madebyollin/sdxl-vae-fp16-fix
+  instance_data_dir: ${imgs_folder}
+  instance_prompt: null # placeholder
+  cache_dir: null # The directory where the downloaded models and datasets will be stored.
+  repeats: 1 # How many times to repeat the training data.
+  output_dir: null # placeholder
+  output_kohya_format: false
+  negate_loss: null # placeholder
+
+  revision: null
+  variant: null
+
+  # prior_preservation
+  with_prior_preservation: false #!!!!!
+
+  class_data_type: null # optional: null, data_dir, remaining_instances
+  class_data_dir: ${class_folder}/prior_preservation
+  class_prompt: null # placeholder
+  prior_loss_weight: 1.0
+  num_class_images: 30 # Minimal class images for prior preservation loss. If there are not enough images already present in class_data_dir, additional images will be sampled with class_prompt.
+
+  resolution: 512
+  center_crop: false
+  random_flip: false
+  image_interpolation_mode: "lanczos" # The image interpolation method to use for resizing images.
+
+  train_text_encoder: true
+  text_encoder_lr: 2e-5
+  train_batch_size: 2
+  sample_batch_size: 4
+  num_train_epochs: 1
+
+  save_checkpoint_model: false
+  checkpointing_steps: null # placeholder 
+  max_train_steps: null # placeholder 
+
+  gradient_accumulation_steps: 1
+  gradient_checkpointing: false
+  max_grad_norm: 1.0
+
+  learning_rate: 2e-5 # same to the text_encoder_lr
+  scale_lr: false
+  lr_scheduler: constant # optional: linear, cosine, cosine_with_restarts, polynomial, constant, constant_with_warmup
+  lr_warmup_steps: 500
+  lr_num_cycles: 1
+  lr_power: 1.0
+
+  dataloader_num_workers: 16
+
+  optimizer: "AdamW"
+  use_8bit_adam: false
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_weight_decay: 1e-4
+  adam_weight_decay_text_encoder: 1e-03
+  adam_epsilon: 1e-08
+  prodigy_beta3: null # Ignored if optimizer is adamW.
+  prodigy_decouple: true # Use AdamW style decoupled weight decay.
+  prodigy_use_bias_correction: true
+  prodigy_safeguard_warmup: true
+
+  report_to: null
+  logging_dir: "logs"
+
+  mixed_precision: bf16 # optional: no, fp16, bf16
+  prior_generation_precision: bf16 # optional: no, fp32, fp16, bf16
+
+  do_edm_style_training: false
+
+  local_rank: -1
+  rank: 4 # The dimension of the LoRA update matrices.
+  lora_dropout: 0.0
+  use_dora: false
+
+  enable_xformers_memory_efficient_attention: true ##
+  allow_tf32: false
+  snr_gamma: null
+
+
+hydra:
+  run:
+    dir: ${output_folder}/log/${now:%Y-%m-%d_%H-%M-%S}
