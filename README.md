@@ -1,6 +1,7 @@
-# DPM: Copyright Infringement Detection
+# DPM: Copyright Infringement Detection in Text-to-Image Diffusion Models via Differential Privacy
 
-**[[paper](https://arxiv.org/abs/2509.23022)] | [[project](https://leo-xfm.github.io/pubs/dpm/)]**
+<a href="https://arxiv.org/abs/2509.23022"><img src="https://img.shields.io/badge/arXiv-2509.23022-b31b1b.svg" alt="arXiv"></a>
+<a href="https://leo-xfm.github.io/pubs/dpm"><img src="https://img.shields.io/badge/project-DPM-b31b1b.svg" alt="project"></a>
 
 ---
 
