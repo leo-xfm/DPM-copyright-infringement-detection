@@ -1,5 +1,9 @@
 # DPM: Copyright Infringement Detection
 
+**[[paper](https://arxiv.org/abs/2509.23022)] | [[project](https://leo-xfm.github.io/pubs/dpm/)]**
+
+---
+
 This repository contains the official implementation of **D-Plus-Minus (DPM)**, a principled post-hoc framework for detecting copyright infringement in text-to-image diffusion models, grounded in differential privacy.
 
 ## Environment Setup
